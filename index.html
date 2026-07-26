@@ -1,1 +1,1884 @@
-HI
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of John William Vicente, Mid-level Java Developer focused on back-end systems, Spring Boot, REST APIs, relational databases, Docker and Linux.">
+  <title>John William Vicente | Back-end Java Developer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0814;
+      --bg-soft: #161025;
+      --panel: rgba(23, 17, 39, 0.8);
+      --panel-strong: rgba(32, 23, 54, 0.94);
+      --text: #f6f0ff;
+      --muted: #c8bdd9;
+      --line: rgba(226, 212, 255, 0.16);
+      --accent: #c59cff;
+      --accent-2: #8fd8ff;
+      --accent-3: #f0c36a;
+      --success: #3ddc97;
+      --danger: #ff6b6b;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.34);
+      --radius: 8px;
+      --max: 1160px;
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f7f3ff;
+      --bg-soft: #ede6f8;
+      --panel: rgba(255, 252, 255, 0.84);
+      --panel-strong: rgba(255, 252, 255, 0.96);
+      --text: #21182f;
+      --muted: #655873;
+      --line: rgba(55, 38, 80, 0.16);
+      --accent: #8b5cf6;
+      --accent-2: #2f9fda;
+      --accent-3: #b7791f;
+      --success: #0f8f61;
+      --shadow: 0 22px 70px rgba(68, 48, 100, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body,
+    h1,
+    h2,
+    h3,
+    p,
+    pre,
+    button,
+    input {
+      margin: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at var(--x, 50%) var(--y, 16%), color-mix(in srgb, var(--accent) 24%, transparent), transparent 28rem),
+        linear-gradient(135deg, var(--bg), var(--bg-soft));
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      transition: background 220ms ease, color 220ms ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: linear-gradient(to bottom, black, transparent 78%);
+    }
+
+    .ambient {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 100vw;
+      transform: translateX(-50%);
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .code-ambient {
+      top: auto;
+      bottom: -220px;
+      height: 520px;
+    }
+
+    .diagram-ambient {
+      top: auto;
+      bottom: -300px;
+      height: 560px;
+    }
+
+    .code-field {
+      position: absolute;
+      top: -90px;
+      bottom: -60px;
+      left: 58%;
+      width: 156vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(8px, 1.2vw, 18px);
+      color: color-mix(in srgb, var(--accent) 78%, transparent);
+      font: 900 clamp(0.78rem, 0.95vw, 0.95rem)/1.9 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      white-space: nowrap;
+      transform: translateX(-50%) rotate(-4deg) skewX(-2deg);
+      transform-origin: center;
+      text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 34%, transparent);
+      mask-image: linear-gradient(to bottom, transparent, black 12%, black 84%, transparent);
+      opacity: 0.58;
+      animation: codeFloat 11s ease-in-out infinite alternate;
+    }
+
+    .code-line {
+      display: block;
+      width: max-content;
+      min-width: 180vw;
+      opacity: 0.74;
+      transform: translateX(var(--shift, 0));
+    }
+
+    .code-line:nth-child(2n) {
+      color: color-mix(in srgb, var(--accent-2) 72%, transparent);
+      opacity: 0.56;
+    }
+
+    .code-line:nth-child(3n) {
+      opacity: 0.46;
+    }
+
+    .typing-line {
+      display: inline-block;
+      width: 0;
+      max-width: max-content;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 2px solid color-mix(in srgb, var(--accent-2) 86%, transparent);
+      color: color-mix(in srgb, var(--accent-2) 86%, var(--accent));
+      animation: typing 5.4s steps(54, end) infinite, caret 780ms step-end infinite;
+    }
+
+    .architecture-map {
+      position: absolute;
+      right: max(18px, calc((100vw - var(--max)) / 2 - 72px));
+      top: 24px;
+      width: min(560px, 52vw);
+      height: 488px;
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(90deg, transparent 24%, color-mix(in srgb, var(--accent) 16%, transparent) 24% 24.3%, transparent 24.3%),
+        linear-gradient(90deg, transparent 74%, color-mix(in srgb, var(--accent) 16%, transparent) 74% 74.3%, transparent 74.3%),
+        radial-gradient(circle at 62% 36%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 34%);
+      box-shadow: inset 0 0 60px color-mix(in srgb, var(--accent) 10%, transparent);
+      opacity: 0.46;
+      transform: rotate(1deg);
+      animation: diagramFloat 9s ease-in-out infinite;
+    }
+
+    .diagram-ambient .architecture-map {
+      left: auto;
+      right: max(18px, calc((100vw - var(--max)) / 2 - 76px));
+      top: 68px;
+      width: min(560px, 54vw);
+      opacity: 0.38;
+      transform: rotate(-1.5deg);
+    }
+
+    .arch-node,
+    .arch-client,
+    .arch-gateway,
+    .arch-bus,
+    .arch-db,
+    .arch-queue {
+      position: absolute;
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--panel-strong) 62%, transparent);
+      box-shadow: 0 14px 42px color-mix(in srgb, var(--accent) 8%, transparent);
+    }
+
+    .arch-client {
+      left: 24px;
+      top: 188px;
+      width: 76px;
+      height: 58px;
+    }
+
+    .arch-client::before {
+      content: "client";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font: 900 0.7rem/1 "SFMono-Regular", Consolas, monospace;
+    }
+
+    .arch-gateway {
+      left: 132px;
+      top: 174px;
+      width: 102px;
+      height: 86px;
+    }
+
+    .arch-gateway::before {
+      content: "API";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      font-weight: 900;
+    }
+
+    .arch-node {
+      right: 168px;
+      width: 174px;
+      height: 54px;
+    }
+
+    .arch-node::before {
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: 16px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      opacity: 0.9;
+    }
+
+    .arch-node::after {
+      position: absolute;
+      left: 48px;
+      top: 16px;
+      color: var(--muted);
+      font: 800 0.68rem/1 "SFMono-Regular", Consolas, monospace;
+      letter-spacing: 0;
+    }
+
+    .arch-node.auth { top: 58px; }
+    .arch-node.auth::after { content: "auth-service"; }
+    .arch-node.order { top: 148px; }
+    .arch-node.order::after { content: "order-service"; }
+    .arch-node.inventory { top: 238px; }
+    .arch-node.inventory::after { content: "inventory-api"; }
+    .arch-node.worker { top: 328px; }
+    .arch-node.worker::after { content: "event-worker"; }
+
+    .arch-db {
+      right: 358px;
+      width: 30px;
+      height: 38px;
+      border-radius: 50% / 18%;
+      background:
+        linear-gradient(to bottom, color-mix(in srgb, var(--accent-2) 42%, transparent) 0 20%, transparent 20% 100%),
+        color-mix(in srgb, var(--panel-strong) 58%, transparent);
+    }
+
+    .arch-db.one { top: 66px; }
+    .arch-db.two { top: 246px; }
+
+    .arch-queue {
+      right: 92px;
+      top: 176px;
+      width: 46px;
+      height: 86px;
+      background:
+        repeating-linear-gradient(to bottom, color-mix(in srgb, var(--accent-3) 36%, transparent), color-mix(in srgb, var(--accent-3) 36%, transparent) 14px, transparent 14px, transparent 24px),
+        color-mix(in srgb, var(--panel-strong) 58%, transparent);
+    }
+
+    .arch-bus {
+      right: 28px;
+      top: 84px;
+      width: 38px;
+      height: 318px;
+      background:
+        repeating-linear-gradient(to bottom, color-mix(in srgb, var(--accent) 42%, transparent), color-mix(in srgb, var(--accent) 42%, transparent) 34px, transparent 34px, transparent 48px),
+        color-mix(in srgb, var(--panel-strong) 58%, transparent);
+    }
+
+    .arch-bus::after {
+      content: "event bus";
+      position: absolute;
+      left: 50%;
+      bottom: -30px;
+      transform: translateX(-50%);
+      width: 88px;
+      color: var(--muted);
+      font: 800 0.68rem/1 "SFMono-Regular", Consolas, monospace;
+      text-align: center;
+    }
+
+    .arch-line {
+      position: absolute;
+      height: 1px;
+      background: color-mix(in srgb, var(--accent) 46%, transparent);
+      transform-origin: left center;
+    }
+
+    .arch-line.one { left: 100px; top: 217px; width: 32px; }
+    .arch-line.two { left: 234px; top: 216px; width: 124px; transform: rotate(-46deg); }
+    .arch-line.three { left: 234px; top: 218px; width: 112px; transform: rotate(-20deg); }
+    .arch-line.four { left: 234px; top: 226px; width: 112px; transform: rotate(20deg); }
+    .arch-line.five { left: 234px; top: 228px; width: 124px; transform: rotate(46deg); }
+    .arch-line.six { right: 66px; top: 204px; width: 26px; }
+    .arch-line.seven { right: 66px; top: 306px; width: 84px; transform: rotate(36deg); transform-origin: right center; }
+
+    @keyframes typing {
+      0%, 14% { width: 0; }
+      56%, 82% { width: 92ch; }
+      100% { width: 0; }
+    }
+
+    @keyframes codeFloat {
+      from { transform: translateX(-50%) translateY(-10px) rotate(-4deg) skewX(-2deg); }
+      to { transform: translateX(-50%) translateY(24px) rotate(-3deg) skewX(-2deg); }
+    }
+
+    @keyframes caret {
+      50% { border-color: transparent; }
+    }
+
+    @keyframes diagramFloat {
+      0%, 100% { transform: translateY(0) rotate(1deg); }
+      50% { transform: translateY(18px) rotate(1deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pulse,
+      .typing-line,
+      .code-field,
+      .architecture-map {
+        animation: none;
+      }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .shell {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 72%, transparent);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: var(--shadow);
+      flex: 0 0 auto;
+    }
+
+    .brand span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .navlinks a,
+    .icon-button,
+    .pill-button {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .navlinks a,
+    .pill-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 14px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .icon-button {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      padding: 0;
+      color: var(--text);
+    }
+
+    .github-button svg {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
+    }
+
+    .menu-toggle {
+      display: none;
+      gap: 4px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: currentColor;
+      transition: transform 160ms ease, opacity 160ms ease;
+    }
+
+    body.menu-open .menu-toggle span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    body.menu-open .menu-toggle span:nth-child(2) {
+      opacity: 0;
+    }
+
+    body.menu-open .menu-toggle span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .navlinks a:hover,
+    .icon-button:hover,
+    .pill-button:hover,
+    .filter.active {
+      transform: translateY(-1px);
+      border-color: color-mix(in srgb, var(--accent) 62%, var(--line));
+      background: color-mix(in srgb, var(--panel-strong) 86%, var(--accent));
+      color: var(--text);
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      align-items: center;
+      gap: 42px;
+      min-height: calc(100vh - 72px);
+      padding: 60px 0 42px;
+      overflow: visible;
+    }
+
+    .work-section {
+      overflow: visible;
+    }
+
+    .work-section > :not(.ambient) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero > :not(.ambient) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--accent);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    .pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 42%, transparent);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      70% { box-shadow: 0 0 0 12px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 860px;
+      font-size: clamp(3.1rem, 9vw, 7.3rem);
+      line-height: 0.92;
+      letter-spacing: 0;
+      text-wrap: balance;
+      overflow-wrap: normal;
+    }
+
+    .hero h1 strong {
+      display: block;
+      color: var(--accent);
+    }
+
+    .lead {
+      max-width: 690px;
+      margin: 26px 0 0;
+      color: var(--muted);
+      font-size: clamp(1.03rem, 1.9vw, 1.25rem);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06100e;
+      border-color: transparent;
+    }
+
+    .hero-panel {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .terminal-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 42px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--danger);
+    }
+
+    .dot:nth-child(2) { background: var(--accent-3); }
+    .dot:nth-child(3) { background: var(--success); }
+
+    .terminal {
+      padding: 22px;
+      background:
+        linear-gradient(180deg, rgba(5, 3, 12, 0.82), rgba(10, 6, 20, 0.72));
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .terminal p {
+      margin: 0 0 14px;
+    }
+
+    .terminal b {
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .terminal .ok {
+      color: var(--success);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+    }
+
+    .stat {
+      padding: 18px;
+      border-right: 1px solid var(--line);
+    }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+
+    .stat strong {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 38px;
+      color: var(--text);
+      font-size: 1.18rem;
+    }
+
+    .stat strong img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.2));
+    }
+
+    .stat strong .stat-icon {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
+
+    .stat strong .stat-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .uem-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 36px;
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--panel-strong) 86%, var(--accent));
+      overflow: hidden;
+    }
+
+    .uem-mark img {
+      mix-blend-mode: screen;
+      opacity: 0.9;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 52px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 520px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .about-grid,
+    .featured-grid,
+    .education-grid,
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .story {
+      grid-column: 1 / -1;
+      padding: 26px;
+    }
+
+    .story p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+
+    .timeline {
+      grid-column: 1 / -1;
+      position: relative;
+      padding: 22px 20px 18px;
+    }
+
+    .featured-card {
+      grid-column: span 4;
+      min-height: 260px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    a.featured-card:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--accent) 54%, var(--line));
+      background: color-mix(in srgb, var(--panel-strong) 86%, var(--accent));
+    }
+
+    .featured-card h3,
+    .education-card h3 {
+      margin: 0;
+      font-size: 1.14rem;
+    }
+
+    .featured-card p,
+    .education-card p {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    .featured-card .tags {
+      margin-top: 0;
+    }
+
+    .education-card {
+      grid-column: span 6;
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 18px;
+      align-items: center;
+      padding: 22px;
+      min-height: 150px;
+    }
+
+    .education-logo {
+      display: grid;
+      place-items: center;
+      width: 74px;
+      height: 74px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--panel-strong) 82%, var(--accent));
+      overflow: hidden;
+    }
+
+    .education-logo img {
+      width: 58px;
+      max-height: 52px;
+      object-fit: contain;
+      mix-blend-mode: screen;
+    }
+
+    .education-logo.logo-wide img {
+      width: 68px;
+      max-height: 42px;
+    }
+
+    .education-logo.if-logo {
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .education-logo.if-logo img {
+      width: 70px;
+      max-height: 46px;
+      mix-blend-mode: normal;
+    }
+
+    .project-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: minmax(180px, 0.8fr) minmax(0, 1.45fr) auto;
+      align-items: center;
+      gap: 18px;
+      padding: 18px;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .project-row:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--accent) 54%, var(--line));
+      background: color-mix(in srgb, var(--panel-strong) 86%, var(--accent));
+    }
+
+    .project-row h3 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+    }
+
+    .project-row small {
+      color: var(--accent);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+    }
+
+    .project-row p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .project-row .tags {
+      justify-content: flex-end;
+      margin-top: 0;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 28px;
+      bottom: 28px;
+      left: 32px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), color-mix(in srgb, var(--accent-2) 68%, transparent));
+    }
+
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 14px;
+      padding: 0 0 24px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: relative;
+      z-index: 1;
+      width: 14px;
+      height: 14px;
+      margin: 6px auto 0;
+      border: 3px solid var(--bg);
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+
+    .timeline-content {
+      padding: 0 0 0 2px;
+    }
+
+    .timeline-content small {
+      color: var(--accent);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+    }
+
+    .timeline-content h3 {
+      margin: 5px 0 6px;
+      font-size: 1rem;
+    }
+
+    .timeline-content p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .skill {
+      grid-column: span 3;
+      min-height: 142px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .skill img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      transition: transform 160ms ease;
+    }
+
+    .skill:hover img {
+      transform: translateY(-2px) scale(1.05);
+    }
+
+    .skill strong {
+      font-size: 0.96rem;
+    }
+
+    .projects-toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .search {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0 14px;
+      background: var(--panel);
+      color: var(--text);
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: var(--accent);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: end;
+    }
+
+    .filter {
+      white-space: nowrap;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .project {
+      position: relative;
+      min-height: 230px;
+      padding: 20px;
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .project::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, transparent), transparent 44%);
+      opacity: 0;
+      transition: opacity 180ms ease;
+    }
+
+    .project:hover::before {
+      opacity: 1;
+    }
+
+    .project h3,
+    .project p,
+    .project .meta,
+    .project .tags {
+      position: relative;
+      z-index: 1;
+    }
+
+    .project h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+    }
+
+    .project p {
+      min-height: 70px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .meta,
+    .tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .tag {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 9px;
+      background: color-mix(in srgb, var(--panel-strong) 72%, transparent);
+      color: var(--text);
+    }
+
+    .loading,
+    .empty {
+      grid-column: 1 / -1;
+      padding: 24px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .contact-band {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 18px;
+      padding: 26px;
+    }
+
+    .contact-band p {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    .contact-band .actions {
+      justify-content: end;
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 28px 0 42px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    @media (max-width: 920px) {
+      .code-ambient {
+        bottom: -170px;
+        height: 440px;
+      }
+
+      .diagram-ambient {
+        bottom: -250px;
+        height: 500px;
+      }
+
+      .code-field {
+        top: -70px;
+        bottom: -30px;
+        width: 172vw;
+        font-size: 0.76rem;
+        opacity: 0.5;
+      }
+
+      .architecture-map {
+        width: 520px;
+        opacity: 0.34;
+      }
+
+      .diagram-ambient .architecture-map {
+        right: -120px;
+      }
+
+      .hero,
+      .contact-band {
+        grid-template-columns: 1fr;
+      }
+
+      .story,
+      .timeline,
+      .featured-card,
+      .education-card,
+      .project-row {
+        grid-column: 1 / -1;
+      }
+
+      .timeline {
+        display: block;
+        padding: 22px 20px 18px;
+      }
+
+      .timeline::before {
+        top: 28px;
+        bottom: 28px;
+        left: 32px;
+        right: auto;
+        width: 2px;
+        height: auto;
+        background: linear-gradient(to bottom, var(--accent), color-mix(in srgb, var(--accent-2) 68%, transparent));
+      }
+
+      .timeline-item {
+        display: grid;
+        grid-template-columns: 26px 1fr;
+        gap: 14px;
+        padding: 0 0 24px;
+        border-right: 0;
+      }
+
+      .timeline-item:last-child {
+        padding-bottom: 0;
+      }
+
+      .timeline-dot {
+        margin: 6px auto 0;
+      }
+
+      .skill {
+        grid-column: span 6;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section-head,
+      .projects-toolbar {
+        align-items: start;
+        grid-template-columns: 1fr;
+        flex-direction: column;
+      }
+
+      .filters {
+        justify-content: start;
+      }
+
+      .project-row {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+
+      .project-row .tags {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .code-ambient {
+        bottom: -130px;
+        height: 360px;
+      }
+
+      .architecture-map {
+        display: none;
+      }
+
+      .code-field {
+        top: -50px;
+        bottom: -20px;
+        width: 188vw;
+        font-size: 0.68rem;
+        line-height: 1.85;
+        opacity: 0.42;
+        transform: translateX(-50%) rotate(-3deg) skewX(-1deg);
+      }
+
+      .shell {
+        width: min(100% - 22px, var(--max));
+      }
+
+      .nav {
+        min-height: 66px;
+      }
+
+      .brand span:last-child {
+        max-width: 48vw;
+      }
+
+      .nav-actions {
+        gap: 6px;
+      }
+
+      .navlinks {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 11px;
+        right: 11px;
+        display: grid;
+        gap: 8px;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--panel-strong);
+        box-shadow: var(--shadow);
+        transform: translateY(-8px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 160ms ease, transform 160ms ease;
+      }
+
+      body.menu-open .navlinks {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .navlinks a {
+        justify-content: flex-start;
+        width: 100%;
+      }
+
+      .menu-toggle {
+        display: inline-grid;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 38px;
+        overflow: visible;
+      }
+
+      h1 {
+        max-width: 100%;
+        font-size: clamp(2.25rem, 11.6vw, 3.35rem);
+        line-height: 1;
+      }
+
+      .stats,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .stat:last-child {
+        border-bottom: 0;
+      }
+
+      .skill {
+        grid-column: 1 / -1;
+        min-height: 98px;
+      }
+
+      .education-card {
+        grid-template-columns: 58px 1fr;
+        gap: 14px;
+      }
+
+      .education-logo {
+        width: 58px;
+        height: 58px;
+      }
+
+      .education-logo img {
+        width: 46px;
+        max-height: 42px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="shell nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Home">
+        <img class="avatar" src="https://github.com/JohnWill14.png" alt="John William Vicente GitHub profile photo">
+        <span>John William Vicente</span>
+      </a>
+      <div class="nav-actions">
+        <div class="navlinks" id="navMenu">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+        </div>
+        <a class="icon-button github-button" href="https://github.com/JohnWill14" target="_blank" rel="noreferrer" title="Open GitHub" aria-label="Open GitHub profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.33 9.33 0 0 1 12 6.98c.85 0 1.7.12 2.5.34 1.9-1.33 2.74-1.05 2.74-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.38-.01 2.49-.01 2.83 0 .27.18.6.69.49A10.19 10.19 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"></path>
+          </svg>
+        </a>
+        <button class="icon-button" id="themeToggle" type="button" title="Toggle theme" aria-label="Toggle theme">☾</button>
+        <button class="icon-button menu-toggle" id="menuToggle" type="button" title="Open menu" aria-label="Open menu" aria-controls="navMenu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="shell hero">
+      <div class="ambient code-ambient" aria-hidden="true">
+        <div class="code-field">
+          <span class="code-line" style="--shift:-12vw">public class OrderService { private final EventPublisher publisher; @Transactional public Order create(CreateOrder command) { public class OrderService { private final EventPublisher publisher; @Transactional public Order create(CreateOrder command) {</span>
+          <span class="code-line" style="--shift:-2vw">Customer customer = customerPort.find(command.customerId()); Inventory stock = inventoryPort.reserve(command.items()); Customer customer = customerPort.find(command.customerId()); Inventory stock = inventoryPort.reserve(command.items());</span>
+          <span class="code-line" style="--shift:-8vw">Order order = repository.save(Order.open(customer, stock)); publisher.publish(new OrderCreated(order.id())); return order; Order order = repository.save(Order.open(customer, stock)); publisher.publish(new OrderCreated(order.id())); return order; }</span>
+          <span class="code-line" style="--shift:4vw">@RestController @RequestMapping("/api/orders") class OrderController { @PostMapping @RestController @RequestMapping("/api/orders") class OrderController { @PostMapping</span>
+          <span class="code-line" style="--shift:-14vw"><span class="typing-line">ResponseEntity&lt;OrderView&gt; create(@RequestBody CreateOrder request) { return ResponseEntity.ok(service.create(request)); }</span></span>
+          <span class="code-line" style="--shift:0vw">public class InventoryAdapter { private final InventoryRepository repository; public Inventory reserve(List&lt;Item&gt; items) { public class InventoryAdapter { private final InventoryRepository repository; }</span>
+          <span class="code-line" style="--shift:-16vw">return repository.lockAvailable(items).map(stock -&gt; stock.reserve(items)).orElseThrow(StockUnavailable::new); return repository.lockAvailable(items).map(stock -&gt; stock.reserve(items)).orElseThrow(StockUnavailable::new);</span>
+          <span class="code-line" style="--shift:8vw">@Component class DomainEventPublisher { void publish(DomainEvent event) { eventBus.dispatch(event); } } @Component class DomainEventPublisher { void publish(DomainEvent event) { eventBus.dispatch(event); } }</span>
+          <span class="code-line" style="--shift:-10vw">interface CustomerPort { Customer find(CustomerId id); } record CreateOrder(CustomerId customerId, List&lt;Item&gt; items) {} interface CustomerPort { Customer find(CustomerId id); }</span>
+          <span class="code-line" style="--shift:-4vw">@Repository interface OrderRepository { Order save(Order order); } public enum OrderStatus { OPEN, PAID, CANCELLED } @Repository interface OrderRepository { Order save(Order order); }</span>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow"><span class="pulse"></span>Mid-level Java Developer · Back-end Focus</div>
+        <h1>Building reliable <strong>back-end<br>systems.</strong></h1>
+        <p class="lead">
+          I build Java back-end systems with a focus on maintainability, clear architecture and production reliability.
+          My daily work centers on Spring Boot, REST APIs, relational databases, Docker, Linux and Git.
+        </p>
+        <div class="actions">
+          <a class="pill-button primary" href="#projects">View projects</a>
+          <a class="pill-button" href="https://linkedin.com/in/JohnWill14" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Technical summary">
+        <div class="terminal-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="terminal">
+          <p><span class="ok">$</span> profile --john-william</p>
+          <p><b>Focus:</b> back-end development, Java, Spring Boot, integrations and REST APIs.</p>
+          <p><b>Stack:</b> JPA/Hibernate, MySQL, PostgreSQL, Docker, Linux, Git.</p>
+          <p><b>Interests:</b> software architecture, engineering practices and sustainable system evolution.</p>
+          <p><span class="ok">status:</span> open to technical conversations and meaningful back-end challenges.</p>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <strong>
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 7h5v5H4z"></path><path d="M15 4h5v5h-5z"></path><path d="M15 15h5v5h-5z"></path><path d="M9 9.5 15 6.5"></path><path d="M9 9.5 15 17.5"></path></svg>
+              </span>
+              API
+            </strong>
+            <span>back-end focus</span>
+          </div>
+          <div class="stat">
+            <strong>
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="" aria-hidden="true">
+              Java
+            </strong>
+            <span>main stack</span>
+          </div>
+          <div class="stat">
+            <strong>
+              <span class="uem-mark"><img src="https://dem.uem.br/imagens/logos/logo_uem.png/@@download/image/logo_uem.png" alt="UEM logo"></span>
+              UEM
+            </strong>
+            <span>Bachelor's degree in Informatics · 2025</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="shell" id="about">
+      <div class="section-head">
+        <h2>About</h2>
+        <p>Currently a Mid-level Java Developer at Venturus, focused on back-end engineering and enterprise systems.</p>
+      </div>
+      <div class="about-grid">
+        <article class="panel story">
+          <p>
+            I contribute to the development and maintenance of back-end applications, feature evolution, defect
+            resolution, database integrations and API-based services.
+          </p>
+          <p>
+            My background combines hands-on software engineering experience with academic training in Informatics at
+            Universidade Estadual de Maringa, completed in 2025. I aim to write clear, testable and maintainable software that fits the
+            product context and remains easy to evolve.
+          </p>
+          <p>
+            I am comfortable reading technical documentation in English and using Linux, terminal workflows and version
+            control as part of daily development.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell work-section">
+      <div class="section-head">
+        <h2>What I Work With</h2>
+        <p>Practical back-end responsibilities that match my current experience and technical focus.</p>
+      </div>
+      <div class="featured-grid">
+        <article class="panel featured-card">
+          <div>
+            <h3>APIs and Services</h3>
+            <p>Designing and evolving REST APIs, service boundaries and application flows in Java/Spring systems.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">REST APIs</span>
+            <span class="tag">Spring</span>
+          </div>
+        </article>
+        <article class="panel featured-card">
+          <div>
+            <h3>Persistence</h3>
+            <p>Working with relational databases, JPA/Hibernate mappings and data access for business features.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">JPA</span>
+            <span class="tag">SQL</span>
+          </div>
+        </article>
+        <article class="panel featured-card">
+          <div>
+            <h3>Maintenance and Evolution</h3>
+            <p>Improving existing systems through bug fixes, feature delivery, refactoring and technical alignment.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Maintenance</span>
+            <span class="tag">Quality</span>
+          </div>
+        </article>
+      </div>
+      <div class="ambient diagram-ambient" aria-hidden="true">
+        <div class="architecture-map">
+          <span class="arch-client"></span>
+          <span class="arch-gateway"></span>
+          <span class="arch-node auth"></span>
+          <span class="arch-node order"></span>
+          <span class="arch-node inventory"></span>
+          <span class="arch-node worker"></span>
+          <span class="arch-db one"></span>
+          <span class="arch-db two"></span>
+          <span class="arch-queue"></span>
+          <span class="arch-bus"></span>
+          <span class="arch-line one"></span>
+          <span class="arch-line two"></span>
+          <span class="arch-line three"></span>
+          <span class="arch-line four"></span>
+          <span class="arch-line five"></span>
+          <span class="arch-line six"></span>
+          <span class="arch-line seven"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell" id="experience">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <p>Professional growth through internships, junior development and current mid-level back-end work.</p>
+      </div>
+      <aside class="panel timeline">
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <small>2025 - present</small>
+              <h3>Venturus · Mid-level Java Developer</h3>
+              <p>Java/Spring back-end development, maintenance, feature evolution and technical improvements.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <small>Aug/2023 - 2025</small>
+              <h3>Venturus · Junior Java Developer</h3>
+              <p>Java, Spring Framework and MySQL development for enterprise software.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <small>Aug/2022 - Jul/2023</small>
+              <h3>Venturus · Software Development Intern</h3>
+              <p>Java, Spring and relational database work while growing into production back-end development.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <small>Oct/2021 - Mar/2022</small>
+              <h3>NPD/UEM · Software Development Intern</h3>
+              <p>Support for software development and maintenance using Java.</p>
+            </div>
+          </div>
+      </aside>
+    </section>
+
+    <section class="shell">
+      <div class="section-head">
+        <h2>Education</h2>
+        <p>Academic foundation in computing and software development.</p>
+      </div>
+      <div class="education-grid">
+        <article class="panel education-card">
+          <span class="education-logo logo-wide">
+            <img src="https://dem.uem.br/imagens/logos/logo_uem.png/@@download/image/logo_uem.png" alt="UEM logo">
+          </span>
+          <div>
+            <h3>Universidade Estadual de Maringa (UEM)</h3>
+            <p>Bachelor's degree in Informatics · Completed in 2025</p>
+          </div>
+        </article>
+        <article class="panel education-card">
+          <span class="education-logo logo-wide if-logo">
+            <img src="https://portal.ifsuldeminas.edu.br/images/PDFs/comunicacao/logotipos/muzambinho/muzambinho-hor.png" alt="IFSULDEMINAS Campus Muzambinho logo">
+          </span>
+          <div>
+            <h3>IFSULDEMINAS · Campus Muzambinho</h3>
+            <p>Technical degree in Informatics</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell" id="skills">
+      <div class="section-head">
+        <h2>Technical Stack</h2>
+        <p>Tools and technologies I use to build reliable back-end systems and developer workflows.</p>
+      </div>
+      <div class="skills-grid">
+        <article class="panel skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt=""><strong>Java</strong></article>
+        <article class="panel skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt=""><strong>Spring Boot</strong></article>
+        <article class="panel skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/hibernate/hibernate-original.svg" alt=""><strong>Hibernate</strong></article>
+        <article class="panel skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt=""><strong>MySQL</strong></article>
+        <article class="panel skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt=""><strong>PostgreSQL</strong></article>
+        <article class="panel skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt=""><strong>Docker</strong></article>
+        <article class="panel skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt=""><strong>Linux</strong></article>
+        <article class="panel skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt=""><strong>Git</strong></article>
+      </div>
+    </section>
+
+    <section class="shell" id="projects">
+      <div class="section-head">
+        <h2>Featured Projects</h2>
+        <p>Selected repositories from my GitHub, organized by the technical signal each one shows.</p>
+      </div>
+      <div class="project-list">
+        <a class="panel project-row" href="https://github.com/JohnWill14/spring-microservices" target="_blank" rel="noreferrer">
+          <div>
+            <small>Back-end architecture</small>
+            <h3>spring-microservices</h3>
+          </div>
+          <p>Progressive Spring microservices study covering REST APIs, config server, Feign, Eureka, gateway, circuit breaker, Docker, Docker Compose and tracing.</p>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">Microservices</span>
+            <span class="tag">Docker</span>
+          </div>
+        </a>
+        <a class="panel project-row" href="https://github.com/JohnWill14/n-queen-problem" target="_blank" rel="noreferrer">
+          <div>
+            <small>Algorithms</small>
+            <h3>n-queen-problem</h3>
+          </div>
+          <p>Constraint satisfaction project comparing strategies for the N-Queens problem, including backtracking, minimum conflicts, propagation and genetic algorithms.</p>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">Algorithms</span>
+            <span class="tag">CSP</span>
+          </div>
+        </a>
+        <a class="panel project-row" href="https://github.com/JohnWill14/compiler-lang" target="_blank" rel="noreferrer">
+          <div>
+            <small>Systems programming</small>
+            <h3>compiler-lang</h3>
+          </div>
+          <p>Compiler/language project in C with scanner, parser, symbol table, tree structures, CMake setup and test assets.</p>
+          <div class="tags">
+            <span class="tag">C</span>
+            <span class="tag">Parser</span>
+            <span class="tag">Compiler</span>
+          </div>
+        </a>
+        <a class="panel project-row" href="https://github.com/JohnWill14/rede-neural-tcc" target="_blank" rel="noreferrer">
+          <div>
+            <small>Academic research</small>
+            <h3>rede-neural-tcc</h3>
+          </div>
+          <p>TCC/AI experiment with transfer learning, EEG dataset preparation and spectrogram generation tooling.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">AI</span>
+            <span class="tag">Transfer Learning</span>
+          </div>
+        </a>
+        <a class="panel project-row" href="https://github.com/JohnWill14/programacao-concorrente" target="_blank" rel="noreferrer">
+          <div>
+            <small>Concurrency</small>
+            <h3>programacao-concorrente</h3>
+          </div>
+          <p>Concurrent programming exercises and challenges from UEM, focused on low-level reasoning in C.</p>
+          <div class="tags">
+            <span class="tag">C</span>
+            <span class="tag">Concurrency</span>
+            <span class="tag">UEM</span>
+          </div>
+        </a>
+        <a class="panel project-row" href="https://github.com/JohnWill14/Using-Hibernate" target="_blank" rel="noreferrer">
+          <div>
+            <small>Persistence</small>
+            <h3>Using-Hibernate</h3>
+          </div>
+          <p>JPA/Hibernate CRUD project, useful as a focused example of persistence mapping and relational data access.</p>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">JPA</span>
+            <span class="tag">Hibernate</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="shell">
+      <div class="section-head">
+        <h2>GitHub Projects</h2>
+        <p>A dynamic grid updated from my public GitHub repositories.</p>
+      </div>
+      <div class="projects-toolbar">
+        <input class="search" id="projectSearch" type="search" placeholder="Search by name, language or description..." aria-label="Search projects">
+        <div class="filters" id="languageFilters" aria-label="Language filters"></div>
+      </div>
+      <div class="projects-grid" id="projectsGrid">
+        <div class="panel loading">Loading GitHub projects...</div>
+      </div>
+    </section>
+
+    <section class="shell">
+      <div class="panel contact-band">
+        <div>
+          <h2>Let's connect</h2>
+          <p>For opportunities, technical collaboration or conversations about back-end engineering and software architecture.</p>
+        </div>
+        <div class="actions">
+          <a class="pill-button primary" href="https://linkedin.com/in/JohnWill14" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="pill-button" href="https://github.com/JohnWill14" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <span>John William Vicente · Back-end Java Developer · Portfolio</span>
+    <span>
+      <a href="https://linkedin.com/in/JohnWill14" target="_blank" rel="noreferrer">LinkedIn</a>
+      ·
+      <a href="https://github.com/JohnWill14" target="_blank" rel="noreferrer">GitHub</a>
+    </span>
+  </footer>
+
+  <script>
+    const username = "JohnWill14";
+    const root = document.documentElement;
+    const themeButton = document.querySelector("#themeToggle");
+    const menuButton = document.querySelector("#menuToggle");
+    const navMenu = document.querySelector("#navMenu");
+    const projectsGrid = document.querySelector("#projectsGrid");
+    const projectSearch = document.querySelector("#projectSearch");
+    const languageFilters = document.querySelector("#languageFilters");
+
+    let projects = [];
+    let activeLanguage = "All";
+
+    const savedTheme = localStorage.getItem("theme");
+    const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+    setTheme(savedTheme || (prefersLight ? "light" : "dark"));
+
+    document.addEventListener("pointermove", (event) => {
+      root.style.setProperty("--x", `${event.clientX}px`);
+      root.style.setProperty("--y", `${event.clientY}px`);
+    });
+
+    themeButton.addEventListener("click", () => {
+      const next = document.body.dataset.theme === "light" ? "dark" : "light";
+      setTheme(next);
+      localStorage.setItem("theme", next);
+    });
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = document.body.classList.toggle("menu-open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    });
+
+    navMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 680) closeMenu();
+    });
+
+    projectSearch.addEventListener("input", renderProjects);
+
+    function setTheme(theme) {
+      document.body.dataset.theme = theme;
+      themeButton.textContent = theme === "light" ? "☀" : "☾";
+    }
+
+    function closeMenu() {
+      document.body.classList.remove("menu-open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open menu");
+    }
+
+    async function loadProjects() {
+      try {
+        const response = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=100`);
+        if (!response.ok) throw new Error("GitHub unavailable");
+
+        const data = await response.json();
+        projects = data
+          .filter((repo) => !repo.fork)
+          .sort((a, b) => {
+            const stars = b.stargazers_count - a.stargazers_count;
+            return stars || new Date(b.updated_at) - new Date(a.updated_at);
+          });
+
+        renderFilters();
+        renderProjects();
+      } catch (error) {
+        projectsGrid.innerHTML = `
+          <div class="panel empty">
+            Projects could not be loaded right now. Visit GitHub directly:
+            <a href="https://github.com/${username}" target="_blank" rel="noreferrer">github.com/${username}</a>
+          </div>
+        `;
+      }
+    }
+
+    function renderFilters() {
+      const languages = ["All", ...new Set(projects.map((repo) => repo.language).filter(Boolean))].slice(0, 9);
+      languageFilters.innerHTML = languages.map((language) => `
+        <button class="pill-button filter ${language === activeLanguage ? "active" : ""}" type="button" data-language="${language}">
+          ${language}
+        </button>
+      `).join("");
+
+      languageFilters.querySelectorAll("button").forEach((button) => {
+        button.addEventListener("click", () => {
+          activeLanguage = button.dataset.language;
+          renderFilters();
+          renderProjects();
+        });
+      });
+    }
+
+    function renderProjects() {
+      const query = projectSearch.value.trim().toLowerCase();
+      const visible = projects.filter((repo) => {
+        const haystack = [repo.name, repo.description, repo.language].join(" ").toLowerCase();
+        const matchesSearch = !query || haystack.includes(query);
+        const matchesLanguage = activeLanguage === "All" || repo.language === activeLanguage;
+        return matchesSearch && matchesLanguage;
+      });
+
+      if (!visible.length) {
+        projectsGrid.innerHTML = `<div class="panel empty">No projects found with this filter.</div>`;
+        return;
+      }
+
+      projectsGrid.innerHTML = visible.slice(0, 12).map((repo) => {
+        const updatedAt = new Intl.DateTimeFormat("en", { month: "short", year: "numeric" }).format(new Date(repo.updated_at));
+        const description = repo.description || "Public GitHub project. Open the repository to review the code, history and technical details.";
+        return `
+          <a class="panel project" href="${repo.html_url}" target="_blank" rel="noreferrer" aria-label="Open project ${repo.name}">
+            <h3>${escapeHtml(repo.name)}</h3>
+            <p>${escapeHtml(description)}</p>
+            <div class="meta">
+              <span>${repo.language || "Code"}</span>
+              <span>★ ${repo.stargazers_count}</span>
+              <span>Updated ${updatedAt}</span>
+            </div>
+            <div class="tags">
+              ${repo.topics.slice(0, 4).map((topic) => `<span class="tag">${escapeHtml(topic)}</span>`).join("")}
+            </div>
+          </a>
+        `;
+      }).join("");
+
+      bindProjectTilt();
+    }
+
+    function bindProjectTilt() {
+      document.querySelectorAll(".project").forEach((card) => {
+        card.addEventListener("pointermove", (event) => {
+          const rect = card.getBoundingClientRect();
+          const x = ((event.clientX - rect.left) / rect.width - 0.5) * 8;
+          const y = ((event.clientY - rect.top) / rect.height - 0.5) * -8;
+          card.style.transform = `rotateX(${y}deg) rotateY(${x}deg) translateY(-2px)`;
+        });
+        card.addEventListener("pointerleave", () => {
+          card.style.transform = "";
+        });
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char]));
+    }
+
+    loadProjects();
+  </script>
+</body>
+</html>
